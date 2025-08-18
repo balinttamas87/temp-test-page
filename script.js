@@ -33,6 +33,48 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // Theme toggle functionality
+    const themeToggle = document.querySelector('#theme-toggle');
+    const body = document.body;
+    const themeIcon = document.querySelector('.theme-icon');
+    
+    // Check for saved theme preference or default to light mode
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    
+    // Apply saved theme
+    if (savedTheme === 'dark') {
+        body.setAttribute('data-theme', 'dark');
+        themeToggle.classList.add('active');
+        themeIcon.className = 'fas fa-moon theme-icon';
+    } else {
+        body.setAttribute('data-theme', 'light');
+        themeToggle.classList.remove('active');
+        themeIcon.className = 'fas fa-sun theme-icon';
+    }
+    
+    // Theme toggle event listener
+    if (themeToggle) {
+        themeToggle.addEventListener('click', function() {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            // Apply new theme
+            body.setAttribute('data-theme', newTheme);
+            
+            // Update toggle state
+            if (newTheme === 'dark') {
+                this.classList.add('active');
+                themeIcon.className = 'fas fa-moon theme-icon';
+            } else {
+                this.classList.remove('active');
+                themeIcon.className = 'fas fa-sun theme-icon';
+            }
+            
+            // Save theme preference
+            localStorage.setItem('theme', newTheme);
+        });
+    }
+
     // Contact form handling
     const contactForm = document.querySelector('.contact-form');
     
